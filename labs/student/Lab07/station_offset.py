@@ -60,12 +60,18 @@ def estimate_offset(positions, before_date, after_date):
     # C1. Use the date column to select the before and after rows.
     before_day = positions.loc[positions["date"] == pd.Timestamp(before_date)]
     after_day = positions.loc[positions["date"] == pd.Timestamp(after_date)]
+    print(type(before_day))
+    print(before_day)
+
     # C2. Check that each selection contains exactly one row.
     if len(before_day) != 1 or len(after_day) != 1:
         return None
     # C3. Return a dictionary with delta_east_mm and delta_north_mm.
     before_position = before_day.iloc[0]
     after_position = after_day.iloc[0]
+    print(type(before_position))
+    print(before_position)
+
     delta_east = after_position["east_mm"] - before_position["east_mm"]
     delta_north = after_position["north_mm"] - before_position["north_mm"]
     return {"delta_east_mm": float(delta_east), "delta_north_mm": float(delta_north)}
