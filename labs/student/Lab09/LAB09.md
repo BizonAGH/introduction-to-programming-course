@@ -41,12 +41,14 @@ Open `numpy_warmup.py`. Write each part below the matching comment, then run `py
 Start with `import numpy as np` at the top. Everyone writes `np`, so you will see it in every example online.
 
 **W1. A list and an array.** Make a list `values = [1.0, 2.0, 3.0]` and print `values * 2`. Then make an array `a = np.array(values)` and print `a * 2`, `a * 1000` and `a + a`. What is different?
+Instead of coppying the array one more time,each value get's multiplied or added.
 
 **W2. One number from many.** Print `len(a)`, `np.mean(a)` and `np.std(a)`. Check the standard deviation by hand. Subtract the mean from each value, square, average the squares, then take the square root.
 
 **W3. Pick by position.** Print `a[0]`, `a[-1]` and `a[:2]`.
 
 **W4. Pick with a mask.** Make `big = a > 1.5` and print it. Then print `a[big]` and `big.sum()`. What does `True` count as?
+1
 
 **W5. A table is a 2D array.** Type in this small table:
 
